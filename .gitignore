@@ -1,0 +1,9 @@
+*.sqlite3*
+__pycache__/
+
+state/
+*.pem
+release.json
+.venv/
+.env
+.DS_Store

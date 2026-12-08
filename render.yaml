@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: workers-hotline-bling
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT --max-request-body-size=24000 server:application
+    healthCheckPath: /health
+    disk:
+      name: hotline-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SURVEY_STATE
+        value: /var/data/hotline
