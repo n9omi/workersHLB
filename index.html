@@ -281,81 +281,35 @@ body{
   }
 }
 </style>
-<style id="whb-nav-help-update">
-
+<style id="whb-landscape-poster">
+html { background: #f9f4ea; }
+body { background: transparent !important; position: relative; isolation: isolate; min-height: 100vh; }
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url("./assets/contact-with-the-world.jpg");
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    background: url("./assets/contact-with-the-world.jpg?v=landscape-20261210") center center / cover no-repeat;
     opacity: 0.30 !important;
-    transform: scaleX(-1);
-    transform-origin: center center;
+    transform: none !important;
 }
-
-header {
-    background: transparent;
-}
-
-header nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(18px, 2.2vw, 24px);
-    font-weight: 900;
-}
-
-header nav a {
-    font-size: inherit;
-    font-weight: 900;
-    color: #ff4f9a !important;
-    text-decoration: none;
-    letter-spacing: -0.02em;
-}
-
-header nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-
-header nav a:visited {
-    color: #ff4f9a !important;
-}
-
-.poster,
-.frontpage .poster {
-    background: rgba(255,153,192,0.88) !important;
-}
-
-.bulletin {
-    background: rgba(255,253,248,0.88) !important;
-}
-
-.stat {
-    background: rgba(255,253,248,0.90) !important;
-}
-
+header { background: transparent; align-items: center; }
+header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font: 900 clamp(18px, 2.2vw, 24px)/1.3 Arial, Helvetica, sans-serif; }
+header nav a, header nav a:visited { color: #c3266b !important; font-size: inherit; font-weight: 900; text-decoration: none; letter-spacing: -.02em; }
+header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.poster, .frontpage .poster { background: rgba(255,153,192,.88) !important; }
+.bulletin { background: rgba(255,253,248,.88) !important; }
+.stat { background: rgba(255,253,248,.90) !important; }
+.poster::before, .poster::after, .frontpage .poster::before, .frontpage .poster::after, .poster-lines { display: none !important; }
+.poster .dial, .frontpage .poster .dial { width: 48px; font-size: 25px; }
+.poster-credit { display: block; font-size: 11px; margin-top: 16px; }
 @media (max-width: 650px) {
-    header nav {
-        font-size: 18px;
-        gap: 10px;
-    }
-
-    body::before {
-        opacity: 0.30 !important;
-        transform: scaleX(-1);
-        background-size: cover;
-    }
+    header nav { font-size: 18px; gap: 10px; }
+    body::before { background-size: contain; opacity: .30 !important; }
 }
-
 </style>
+
 
 
 
@@ -378,7 +332,7 @@ header nav a:visited {
   <span>WHB</span>
 </a>
 
-<nav><a href="#labor">Labor Statistics</a> · <a href="#federal">Federal Law</a> · <a href="mailto:ngtinga@gmail.com">Help build this</a></nav></header><main id="top"><div class="frontpage"><div class="poster"><div class="poster-lines" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p class="main-question"><strong>When AI takes precedence at work, how does that make you feel?</strong></p><p>Tell us how AI is changing your experience of work, how you feel about those changes, and what you wish were different.</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div>
+<nav aria-label="Main navigation"><a href="#labor">Labor Statistics</a> · <a href="#federal">Federal Law</a> · <a href="mailto:ngtinga@gmail.com">Help build this</a></nav></header><main id="top"><div class="frontpage"><div class="poster"><div class="poster-lines" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p class="main-question"><strong>When AI takes precedence at work, how does that make you feel?</strong></p><p>Tell us how AI is changing your experience of work, how you feel about those changes, and what you wish were different.</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div>
 <aside class="bulletin" aria-labelledby="bulletin-title" style="align-self:stretch;color:var(--ink)">
 <span class="kicker">U.S. labor watch / 01</span>
 <h2 id="bulletin-title">The state of work.</h2>
@@ -463,12 +417,5 @@ header nav a:visited {
 <p><b>Working time and automation</b><br>September 8, 2026 · Reintroduction announced. The Thirty-Two Hour Workweek Act would lower the standard workweek for covered employees. It raises a concrete question for teams using AI: if a task takes less time, who gets the hours back? <a rel="noreferrer" href="https://www.sanders.senate.gov/press-releases/news-sanders-takano-reintroduce-bill-to-move-toward-32-hour-workweek-ensure-americas-workers-benefit-from-ai-and-automation/">Senate announcement</a></p>
 <p><b>Surveillance-based pay</b><br>July 23, 2025 · H.R. 4640 introduced and referred to House committees. The Stop AI Price Gouging and Wage Fixing Act would restrict certain uses of algorithms to set individualized wages and prices. This matters to workers who suspect a platform uses personal data to vary pay offers. <a rel="noreferrer" href="https://www.congress.gov/bill/119th-congress/house-bill/4640/all-actions">Congressional action history</a></p>
 <small>Dates identify verified legislative events. This is a manually reviewed selection. A private report to this project does not file a charge with a government agency.</small></section></main><footer>One-way written hotline. Responses are collected through Google Forms.
-<small class="poster-credit">
-Background artwork:
-<a href="https://www.moma.org/collection/works/6706">
-Contact With the World, Use the Telephone
-</a> (1934), E. McKnight Kauffer.
-The Museum of Modern Art.
-Gift of the designer.
-</small>
-</footer><script src="./survey.js"></script></html>
+
+<small class="poster-credit">Background artwork: <a href="https://www.moma.org/collection/works/6706">Contact With the World, Use the Telephone</a> (1934), E. McKnight Kauffer. The Museum of Modern Art.</small></footer><script src="./survey.js"></script></html>
