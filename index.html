@@ -281,18 +281,7 @@ body{
   }
 }
 </style>
-<style id="whb-global-background">
-
-html {
-    background: #f9f4ea;
-}
-
-body {
-    background: transparent !important;
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-}
+<style id="whb-nav-help-update">
 
 body::before {
     content: "";
@@ -305,6 +294,8 @@ body::before {
     background-repeat: no-repeat;
     background-size: cover;
     opacity: 0.30 !important;
+    transform: scaleX(-1);
+    transform-origin: center center;
 }
 
 header {
@@ -312,6 +303,10 @@ header {
 }
 
 header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(18px, 2.2vw, 24px);
     font-weight: 900;
@@ -320,13 +315,18 @@ header nav {
 header nav a {
     font-size: inherit;
     font-weight: 900;
-    color: #20182b;
+    color: #ff4f9a !important;
     text-decoration: none;
+    letter-spacing: -0.02em;
 }
 
 header nav a:hover {
     text-decoration: underline;
     text-underline-offset: 5px;
+}
+
+header nav a:visited {
+    color: #ff4f9a !important;
 }
 
 .poster,
@@ -339,41 +339,25 @@ header nav a:hover {
 }
 
 .stat {
-    background: rgba(255,253,248,0.90);
+    background: rgba(255,253,248,0.90) !important;
 }
 
-.poster::before,
-.poster::after,
-.frontpage .poster::before,
-.frontpage .poster::after,
-.poster-lines {
-    display: none !important;
-}
-
-.poster .dial,
-.frontpage .poster .dial {
-    width: 48px;
-    font-size: 25px;
-}
-
-.poster-credit {
-    font-size: 11px;
-    margin-top: 16px;
-    display: block;
-}
-
-@media(max-width:650px) {
+@media (max-width: 650px) {
     header nav {
         font-size: 18px;
-        font-weight: 900;
+        gap: 10px;
     }
 
     body::before {
         opacity: 0.30 !important;
+        transform: scaleX(-1);
+        background-size: cover;
     }
 }
 
 </style>
+
+
 
 
 
@@ -394,7 +378,7 @@ header nav a:hover {
   <span>WHB</span>
 </a>
 
-<nav><a href="#labor">Labor Statistics</a> · <a href="#federal">Federal Law</a></nav></header><main id="top"><div class="frontpage"><div class="poster"><div class="poster-lines" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p class="main-question"><strong>When AI takes precedence at work, how does that make you feel?</strong></p><p>Tell us how AI is changing your experience of work, how you feel about those changes, and what you wish were different.</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div>
+<nav><a href="#labor">Labor Statistics</a> · <a href="#federal">Federal Law</a> · <a href="mailto:ngtinga@gmail.com">Help build this</a></nav></header><main id="top"><div class="frontpage"><div class="poster"><div class="poster-lines" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p class="main-question"><strong>When AI takes precedence at work, how does that make you feel?</strong></p><p>Tell us how AI is changing your experience of work, how you feel about those changes, and what you wish were different.</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div>
 <aside class="bulletin" aria-labelledby="bulletin-title" style="align-self:stretch;color:var(--ink)">
 <span class="kicker">U.S. labor watch / 01</span>
 <h2 id="bulletin-title">The state of work.</h2>
