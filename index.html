@@ -9,7 +9,368 @@ html body, body *, .poster h1, .poster i, #mode {
 }
 .poster i { font-style: normal; font-weight: inherit; }
 #report fieldset{border:0;padding:0;margin:18px 0}#report legend{font-weight:700}#report .choice{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;border-bottom:1px solid #ddd5cb}#report summary{min-height:44px;cursor:pointer;font-weight:bold}#privacy{font-size:15px}#extras{padding:14px 0}.stat{margin:22px 0;padding:clamp(16px,3vw,32px);background:#fffdf8;border:1px solid #c8c0b8;max-width:760px}.stat h3{margin:0;font-size:clamp(21px,3vw,29px)}.stat ul{padding:0;list-style:none}.stat li{display:grid;grid-template-columns:1fr auto;gap:4px 15px;margin:9px 0}.track{position:relative;grid-column:1/-1;background:#ede8ed;height:10px}.track i{position:absolute;height:100%;background:#553778}.signed .track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid black}#report{margin:32px 0}#embed iframe{width:100%;height:78vh;min-height:460px;border:0;margin:16px 0}</style>
-<header><a class="wordmark" href="#top" aria-label="Workers Hotline Bling home">WHB<span>✳</span></a><nav><a href="#labor">Labor statistics</a> · <a href="#federal">Federal law</a></nav></header><main id="top"><div class="poster"><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p>When AI cuts the time a job takes, who gets those hours back? When a data center needs more power, who pays the bill? Tell us where you see the AI buildout widening inequality at work or in your community. What could workers and neighbors do together to change that?</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div><section id="report"><h2>Leave a private correspondence</h2><p>Share an experience or idea about AI, energy use or changes at work. Leave out names, employers and identifying details. Google Forms stores responses for the organizer.</p><p id="survey-status" role="status">The survey is not open yet.</p><a id="direct-form" hidden target="_blank" rel="noopener noreferrer">Open the survey in a new tab</a><div id="embed"></div></section><section id="labor"><h2>U.S. tech labor statistics</h2><small>Source review · December 7, 2026</small>
+<style id="whb-custom-refresh">
+:root{
+  --ink:#20182b;
+  --paper:#f9f4ea;
+  --pink:#ff99c0;
+  --violet:#472d71;
+  --soft-line:#cfc6bd;
+}
+
+/* overall */
+body{
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* header mark */
+.wordmark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  font-size:24px;
+  letter-spacing:-.08em;
+  text-decoration:none;
+}
+.wordmark span{color:#994569;margin-left:0}
+
+/* WHB union-bug inspired mark */
+.whb-bug{
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+}
+.whb-bug svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* front-page two-column */
+.frontpage{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:18px;
+  align-items:stretch;
+}
+
+/* hero panel */
+.frontpage .poster{
+  position:relative;
+  overflow:hidden;
+  display:block;
+  padding:clamp(24px,3vw,40px);
+  min-height:420px;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(255,255,255,.55) 0 10%, transparent 10.5%),
+    radial-gradient(circle at 78% 28%, rgba(32,24,43,.12) 0 23%, transparent 23.5%),
+    radial-gradient(circle at 78% 28%, rgba(32,24,43,.10) 0 34%, transparent 34.5%),
+    linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,0)),
+    var(--pink);
+  border:1px solid var(--ink);
+}
+
+/* thematic globe/receiver background inspired by "Contact with the World, Use the Telephone" */
+.frontpage .poster::before{
+  content:"";
+  position:absolute;
+  right:-6%;
+  top:10%;
+  width:52%;
+  aspect-ratio:1;
+  border:2px solid rgba(32,24,43,.16);
+  border-radius:50%;
+  box-shadow:
+    inset 0 0 0 2px rgba(32,24,43,.05),
+    0 0 0 0 rgba(0,0,0,0);
+  pointer-events:none;
+}
+.frontpage .poster::after{
+  content:"";
+  position:absolute;
+  right:8%;
+  top:22%;
+  width:30%;
+  height:18%;
+  border:8px solid rgba(32,24,43,.13);
+  border-top-left-radius:80px 60px;
+  border-top-right-radius:80px 60px;
+  border-bottom-left-radius:80px 60px;
+  border-bottom-right-radius:80px 60px;
+  transform:rotate(-18deg);
+  opacity:.7;
+  pointer-events:none;
+}
+
+/* extra globe latitude/longitude lines */
+.poster-lines{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.poster-lines i{
+  position:absolute;
+  border:1px solid rgba(32,24,43,.12);
+  border-radius:50%;
+}
+.poster-lines .g1{right:5%; top:16%; width:40%; height:40%;}
+.poster-lines .g2{right:11%; top:16%; width:28%; height:40%;}
+.poster-lines .g3{right:5%; top:22%; width:40%; height:28%;}
+.poster-lines .g4{right:5%; top:29%; width:40%; height:14%;}
+.poster-lines .g5{
+  right:24.5%;
+  top:16%;
+  width:1px;
+  height:40%;
+  background:rgba(32,24,43,.12);
+  border:0;
+  border-radius:0;
+}
+
+.frontpage .poster h1{
+  font:900 clamp(46px,6.7vw,92px)/.86 Arial, Helvetica, sans-serif;
+  letter-spacing:-.085em;
+  margin:0 0 20px;
+  max-width:70%;
+  position:relative;
+  z-index:2;
+}
+.frontpage .poster i{
+  font-style:normal;
+  font-weight:inherit;
+  letter-spacing:inherit;
+}
+.frontpage .poster p{
+  max-width:44ch;
+  position:relative;
+  z-index:2;
+}
+.main-question{
+  font-size:clamp(23px,2.7vw,35px);
+  line-height:1.15;
+  letter-spacing:-.045em;
+  max-width:20ch;
+  margin:14px 0 12px;
+}
+
+/* make phone tiny / decorative */
+.poster .dial,
+.frontpage .poster .dial{
+  position:absolute;
+  right:16px;
+  top:14px;
+  width:clamp(42px,5vw,58px);
+  aspect-ratio:1;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  transform:rotate(-12deg);
+  color:var(--paper);
+  background:var(--ink);
+  font:clamp(20px,2.4vw,28px)/1 Arial, Helvetica, sans-serif;
+  z-index:3;
+}
+
+/* bulletin */
+.bulletin{
+  background:#fffdf8;
+  color:var(--ink);
+  border:1px solid var(--ink);
+  padding:clamp(18px,2.5vw,28px);
+  min-width:0;
+  align-self:stretch;
+}
+.bulletin h2{
+  font-size:clamp(26px,3.2vw,38px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  margin:8px 0 10px;
+}
+.bulletin .kicker{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+.bulletin .read-date{
+  font-size:12px;
+  color:#514758;
+}
+.bulletin h3{
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin:16px 0 8px;
+}
+.bulletin .metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 12px;
+  margin:0;
+}
+.bulletin .metric{
+  border-top:1px solid #c8c0b8;
+  padding:9px 0;
+}
+.bulletin .metric strong{
+  display:block;
+  font-size:clamp(22px,3vw,32px);
+  letter-spacing:-.06em;
+  line-height:1;
+}
+.bulletin .metric a{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.25;
+  margin-top:5px;
+}
+.bulletin .metric small{
+  font-size:11px;
+  line-height:1.35;
+  margin-top:3px;
+}
+.bulletin .law-items{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.bulletin .law-items li{
+  border-top:1px solid #c8c0b8;
+  padding:8px 0;
+  font-size:13px;
+  line-height:1.4;
+}
+.bulletin .law-items a{font-weight:700}
+.bulletin .law-items .status{
+  display:block;
+  font-size:10px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:#514758;
+}
+.bulletin .bulletin-note{
+  font-size:11px;
+  line-height:1.45;
+  margin:10px 0 0;
+}
+.bulletin .more{
+  display:inline-block;
+  font-size:13px;
+  font-weight:700;
+  margin-top:9px;
+}
+
+/* responsive */
+@media(max-width:850px){
+  .frontpage{grid-template-columns:1fr}
+  .frontpage .poster{
+    min-height:auto;
+  }
+  .frontpage .poster h1{
+    max-width:76%;
+  }
+}
+@media(max-width:520px){
+  .frontpage .poster h1{
+    max-width:72%;
+    font-size:clamp(42px,12vw,64px);
+  }
+}
+</style>
+
+<header>
+<a class="wordmark" href="#top" aria-label="Workers Hotline Bling home">
+  <span class="whb-bug" aria-hidden="true">
+    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <circle cx="40" cy="40" r="35" fill="none" stroke="#20182b" stroke-width="3"/>
+      <path d="M40 8 L40 72 M8 40 L72 40" stroke="#20182b" stroke-width="2"/>
+      <ellipse cx="40" cy="40" rx="19" ry="35" fill="none" stroke="#20182b" stroke-width="2"/>
+      <ellipse cx="40" cy="40" rx="35" ry="13" fill="none" stroke="#20182b" stroke-width="2"/>
+      <rect x="13" y="28" width="54" height="24" fill="#20182b"/>
+      <text x="40" y="45" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" fill="#ff99c0">WHB</text>
+    </svg>
+  </span>
+  <span>WHB</span>
+</a>
+<nav><a href="#labor">Labor statistics</a> · <a href="#federal">Federal law</a></nav></header><main id="top"><div class="frontpage"><div class="poster"><div class="poster-lines" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div><div><h1>Workers<br>Hotline <i>Bling</i></h1><p><strong>A survey for tech workers and their communities</strong></p><p class="main-question"><strong>When AI takes precedence at work, how does that make you feel?</strong></p><p>Tell us how AI is changing your experience of work, how you feel about those changes, and what you wish were different.</p><p><strong>Share your experience or an idea. No name or account required.</strong></p><a class="reportlink" href="#report">Leave a private correspondence ↘</a></div><div class="dial" aria-hidden="true">☎</div></div>
+<aside class="bulletin" aria-labelledby="bulletin-title" style="align-self:stretch;color:var(--ink)">
+<span class="kicker">U.S. labor watch / 01</span>
+<h2 id="bulletin-title">The state of work.</h2>
+<small class="read-date">Source review: December 10, 2026 · latest available periods vary</small>
+
+<h3>Labor in numbers</h3>
+<div class="metrics">
+  <div class="metric">
+    <strong>−0.7%</strong>
+    <a href="https://www.bls.gov/news.release/realer.nr0.htm" rel="noreferrer">Real hourly earnings, year over year</a>
+    <small>Nov 2026 · BLS · Dec 10 release</small>
+  </div>
+  <div class="metric">
+    <strong>−6,000</strong>
+    <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm" rel="noreferrer">Net nonfarm payroll change</a>
+    <small>Nov 2026 · BLS · Dec 4 release</small>
+  </div>
+  <div class="metric">
+    <strong>4.0%</strong>
+    <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm" rel="noreferrer">Unemployment rate</a>
+    <small>Nov 2026 · U.S., seasonally adjusted</small>
+  </div>
+  <div class="metric">
+    <strong>1.6M</strong>
+    <a href="https://www.bls.gov/news.release/archives/jolts_12012026.htm" rel="noreferrer">Layoffs &amp; discharges</a>
+    <small>Oct 2026 · BLS JOLTS · all industries</small>
+  </div>
+  <div class="metric">
+    <strong>5.9%</strong>
+    <a href="https://www.bls.gov/news.release/archives/union2_02182026.htm" rel="noreferrer">Private-sector union membership</a>
+    <small>2025 · U.S. wage and salary workers</small>
+  </div>
+  <div class="metric">
+    <strong>1.3%</strong>
+    <a href="https://www.bls.gov/news.release/archives/union2_02182026.htm" rel="noreferrer">Union membership in professional &amp; technical services</a>
+    <small>2025 · private-sector industry</small>
+  </div>
+</div>
+
+<a class="more" href="#labor">More tech workforce data &amp; charts ↓</a>
+
+<h3>Federal law &amp; policy</h3>
+<ul class="law-items">
+  <li>
+    <span class="status">Existing right · NLRA §7</span>
+    <a href="https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/concerted-activity" rel="noreferrer">Organize and discuss working conditions.</a>
+    Many private-sector employees have protection when acting together.
+  </li>
+  <li>
+    <span class="status">Existing law · WARN Act</span>
+    <a href="https://www.dol.gov/general/topic/termination/plantclosings" rel="noreferrer">60 days’ notice</a>
+    for qualifying mass layoffs or closures; exceptions apply.
+  </li>
+  <li>
+    <span class="status">Existing law · FLSA</span>
+    <a href="https://www.dol.gov/agencies/whd/flsa" rel="noreferrer">Minimum wage and overtime protections</a>
+    for covered workers; exemptions and state rules vary.
+  </li>
+  <li>
+    <span class="status">Proposal · Sept 24, 2026 introduction</span>
+    <a href="https://www.kelly.senate.gov/newsroom/press-releases/kelly-introduces-bill-to-make-sure-big-tech-pays-fair-share-and-invests-in-american-workers/" rel="noreferrer">Make AI Work for Americans Act</a>
+    — proposed transition funding for workers and communities.
+  </li>
+  <li>
+    <span class="status">Proposal · Sept 8, 2026 reintroduction</span>
+    <a href="https://www.sanders.senate.gov/press-releases/news-sanders-takano-reintroduce-bill-to-move-toward-32-hour-workweek-ensure-americas-workers-benefit-from-ai-and-automation/" rel="noreferrer">Thirty-Two Hour Workweek Act</a>
+    — proposed shorter standard workweek.
+  </li>
+</ul>
+
+<a class="more" href="#federal">More rights and legislative developments ↓</a>
+<p class="bulletin-note">Figures are U.S. aggregates, not estimates of AI-caused job losses. Legislative dates identify confirmed announcements, not enactment or a complete action history. This is a dated editorial snapshot, not a live feed or legal advice.</p>
+</aside>
+</div><section id="report"><h2>Leave a private correspondence</h2><p>Share an experience or idea about AI, energy use or changes at work. Leave out names, employers and identifying details. Google Forms stores responses for the organizer.</p><p id="survey-status" role="status">The survey is not open yet.</p><a id="direct-form" hidden target="_blank" rel="noopener noreferrer">Open the survey in a new tab</a><div id="embed"></div></section><section id="labor"><h2>U.S. tech labor statistics</h2><small>Source review · December 7, 2026</small>
 <figure class="stat signed"><figcaption><h3>Information payrolls fell in September, then edged up</h3><p>Monthly change in U.S. payroll jobs · seasonally adjusted · 2026</p></figcaption><ul><li><span>September</span><strong>−10,000</strong><div class="track" aria-hidden="true"><i style="left:0.0%;width:50.0%"></i></div></li><li><span>October</span><strong>+2,000</strong><div class="track" aria-hidden="true"><i style="left:50%;width:10.0%"></i></div></li><li><span>November</span><strong>+1,000</strong><div class="track" aria-hidden="true"><i style="left:50%;width:5.0%"></i></div></li></ul><small><a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm" rel="noreferrer">BLS establishment survey · December 4 release</a></small></figure><p>Information employers added about 1,000 payroll jobs in November 2026, seasonally adjusted. The longer view shows a contraction: the October release reported 119,000 fewer information jobs than a year earlier. These figures cover all occupations at information employers. A programmer working at a bank is counted in banking.</p><p><a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm" rel="noreferrer">BLS November payroll release</a> · <a href="https://www.bls.gov/opub/ted/2026/payroll-employment-increased-by-885000-from-october-2025-to-october-2026.htm" rel="noreferrer">October year-over-year comparison</a></p>
 <figure class="stat"><figcaption><h3>Women’s share varies by computing occupation</h3><p>Women as a percentage of all employed people in each group · U.S., 2025</p></figcaption><ul><li><span>Computer systems analysts</span><strong>44.0%</strong><div class="track" aria-hidden="true"><i style="left:0%;width:44.0%"></i></div></li><li><span>Computer and mathematical occupations overall</span><strong>27.5%</strong><div class="track" aria-hidden="true"><i style="left:0%;width:27.500000000000004%"></i></div></li><li><span>Software developers</span><strong>20.3%</strong><div class="track" aria-hidden="true"><i style="left:0%;width:20.3%"></i></div></li><li><span>Information security analysts</span><strong>15.9%</strong><div class="track" aria-hidden="true"><i style="left:0%;width:15.9%"></i></div></li></ul><small><a href="https://www.bls.gov/cps/cpsaat11.htm" rel="noreferrer">BLS household survey · Table 11</a></small></figure><figure class="stat"><figcaption><h3>Age distribution of the computing workforce</h3><p>People employed in U.S. computer and mathematical occupations · thousands · 2025</p></figcaption><ul><li><span>16–19</span><strong>17</strong><div class="track" aria-hidden="true"><i style="left:0%;width:0.8500000000000001%"></i></div></li><li><span>20–24</span><strong>385</strong><div class="track" aria-hidden="true"><i style="left:0%;width:19.25%"></i></div></li><li><span>25–34</span><strong>1,971</strong><div class="track" aria-hidden="true"><i style="left:0%;width:98.55000000000001%"></i></div></li><li><span>35–44</span><strong>1,875</strong><div class="track" aria-hidden="true"><i style="left:0%;width:93.75%"></i></div></li><li><span>45–54</span><strong>1,343</strong><div class="track" aria-hidden="true"><i style="left:0%;width:67.15%"></i></div></li><li><span>55–64</span><strong>905</strong><div class="track" aria-hidden="true"><i style="left:0%;width:45.25%"></i></div></li><li><span>65 and over</span><strong>214</strong><div class="track" aria-hidden="true"><i style="left:0%;width:10.7%"></i></div></li></ul><small><a href="https://www.bls.gov/cps/cpsaat11b.htm" rel="noreferrer">BLS household survey · Table 11b</a></small></figure><p>Across U.S. industries, 6.71 million people worked in computer and mathematical occupations in 2025. Women accounted for 27.5% of this group. Their share varied by occupation: 20.3% among software developers and 44.0% among computer systems analysts.</p><small>The household survey averaged eleven months. October 2025 was omitted.</small><p><a href="https://www.bls.gov/cps/cpsaat11.htm" rel="noreferrer">BLS Current Population Survey · Table 11</a></p></section><section id="federal"><h2>Federal law and legislative news</h2><small>United States · Reviewed December 7, 2026</small><h3>Rights at work today</h3>
 <details open><summary>Can coworkers compare pay or raise a group complaint?</summary><p>Section 7 of the National Labor Relations Act protects many private-sector employees who act together over pay or working conditions, including in workplaces without a union. One worker can also act on behalf of coworkers. The group purpose matters when assessing whether an individual report qualifies. <a rel="noreferrer" href="https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/concerted-activity">NLRB guidance on concerted activity</a></p></details>
